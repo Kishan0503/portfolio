@@ -1,152 +1,123 @@
-import { useState } from 'react'
-import { Github, Linkedin, Mail, Phone, Send, CheckCircle2, Download } from 'lucide-react'
-import Section from '../layout/Section'
-import GlassCard from '../effects/GlassCard'
-import useGsapReveal from '../../hooks/useGsapReveal'
-import { socials, identity } from '../../data/content'
+import { useRef, useState } from 'react'
+import Heading from '../Heading'
+import Scene from '../Scene'
+import { identity, socials } from '../../data/content'
 
-const channels = [
-  { icon: Mail, label: 'Email', value: socials.email, href: `mailto:${socials.email}` },
-  { icon: Phone, label: 'Phone', value: socials.phone, href: `tel:${socials.phone.replace(/\s/g, '')}` },
-  { icon: Linkedin, label: 'LinkedIn', value: 'kishan-panchal', href: socials.linkedin },
-  { icon: Github, label: 'GitHub', value: '@Kishan0503', href: socials.github },
-]
+const stroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.7,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+}
+
+const icons = {
+  mail: (
+    <g {...stroke}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m3.5 7.5 8.5 6 8.5-6" />
+    </g>
+  ),
+  copy: (
+    <g {...stroke}>
+      <rect x="9" y="9" width="11" height="11" rx="2.5" />
+      <path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" />
+    </g>
+  ),
+  check: <path {...stroke} strokeWidth="2" d="m5 12.5 4.5 4.5L19 7.5" />,
+  download: (
+    <g {...stroke}>
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5" />
+      <path d="M4.5 17.5v1A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-1" />
+    </g>
+  ),
+  phone: (
+    <path
+      {...stroke}
+      d="M8.4 4H6a2 2 0 0 0-2 2.1c.5 7.3 6.6 13.4 13.9 13.9a2 2 0 0 0 2.1-2v-2.4a1 1 0 0 0-.7-.95l-3.6-1.2a1 1 0 0 0-1.05.3l-1.45 1.65a11 11 0 0 1-4.6-4.6l1.65-1.45a1 1 0 0 0 .3-1.05L9.35 4.7A1 1 0 0 0 8.4 4Z"
+    />
+  ),
+  github: (
+    <path
+      fill="currentColor"
+      transform="scale(1.5)"
+      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+    />
+  ),
+  linkedin: (
+    <path
+      fill="currentColor"
+      d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-1.9 3.76-1.9 4.02 0 4.76 2.5 4.76 5.9V21h-4v-4.9c0-1.3-.03-2.9-1.8-2.9-1.8 0-2.08 1.37-2.08 2.8V21h-4V9.75Z"
+    />
+  ),
+}
+
+function Icon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      {icons[name]}
+    </svg>
+  )
+}
 
 export default function Contact() {
-  const ref = useGsapReveal()
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [status, setStatus] = useState('idle') // idle | sending | success | error
-  const [errorMsg, setErrorMsg] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const timer = useRef(0)
 
-  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
-
-  const submit = async (e) => {
-    e.preventDefault()
-    setStatus('sending')
-    setErrorMsg('')
+  const copy = async () => {
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error || 'Something went wrong.')
-      setStatus('success')
-      setForm({ name: '', email: '', message: '' })
-    } catch (err) {
-      setStatus('error')
-      setErrorMsg(err.message || 'Failed to send. Please email me directly.')
+      await navigator.clipboard.writeText(socials.email)
+      setCopied(true)
+      setFailed(false)
+    } catch {
+      setFailed(true)
     }
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      setCopied(false)
+      setFailed(false)
+    }, 2200)
   }
+  const copyTip = copied ? 'Copied' : failed ? 'Copy failed' : 'Copy email address'
 
   return (
-    <Section
-      id="contact"
-      innerRef={ref}
-      eyebrow="Get in touch"
-      title="Let's build something"
-      intro="Open to opportunities anytime. Send a message below — it lands straight in my inbox — or reach me through any channel."
-    >
-      <div className="grid gap-6 lg:grid-cols-5">
-        {/* form */}
-        <GlassCard data-reveal className="p-7 lg:col-span-3">
-          {status === 'success' ? (
-            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-              <CheckCircle2 size={44} className="text-cyan" />
-              <h3 className="font-display text-xl font-semibold">Message sent!</h3>
-              <p className="text-text-muted">Thanks for reaching out — I'll get back to you soon.</p>
-              <button
-                onClick={() => setStatus('idle')}
-                className="mt-2 rounded-lg border border-glass-border bg-glass px-4 py-2 text-sm hover:border-purple-bright/40"
-              >
-                Send another
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={submit} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block text-sm text-text-muted">Name</span>
-                  <input
-                    name="name"
-                    required
-                    value={form.name}
-                    onChange={update}
-                    className="w-full rounded-lg border border-glass-border bg-glass px-4 py-2.5 text-text-primary outline-none transition focus:border-purple-bright/60"
-                    placeholder="Your name"
-                  />
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-sm text-text-muted">Email</span>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={update}
-                    className="w-full rounded-lg border border-glass-border bg-glass px-4 py-2.5 text-text-primary outline-none transition focus:border-purple-bright/60"
-                    placeholder="you@company.com"
-                  />
-                </label>
-              </div>
-              <label className="block">
-                <span className="mb-1.5 block text-sm text-text-muted">Message</span>
-                <textarea
-                  name="message"
-                  required
-                  rows={5}
-                  value={form.message}
-                  onChange={update}
-                  className="w-full resize-y rounded-lg border border-glass-border bg-glass px-4 py-2.5 text-text-primary outline-none transition focus:border-purple-bright/60"
-                  placeholder="Tell me about the role or project…"
-                />
-              </label>
-
-              {status === 'error' && (
-                <p className="text-sm text-red-400">{errorMsg}</p>
-              )}
-
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="inline-flex items-center gap-2 rounded-lg bg-purple px-6 py-3 font-medium text-white shadow-glow transition hover:bg-purple-bright disabled:opacity-60"
-              >
-                {status === 'sending' ? 'Sending…' : 'Send message'}
-                <Send size={16} />
-              </button>
-            </form>
-          )}
-        </GlassCard>
-
-        {/* channels */}
-        <div data-reveal className="space-y-4 lg:col-span-2">
-          {channels.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              target={c.href.startsWith('http') ? '_blank' : undefined}
-              rel="noreferrer"
-              className="flex items-center gap-4 rounded-xl border border-glass-border bg-glass p-4 transition hover:border-purple-bright/40"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-purple/15 text-purple-bright">
-                <c.icon size={18} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs uppercase tracking-wide text-text-muted">{c.label}</p>
-                <p className="truncate text-text-primary">{c.value}</p>
-              </div>
-            </a>
-          ))}
-          <a
-            href={identity.resume}
-            download
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple to-deep-blue-bright p-4 font-medium text-white shadow-glow transition hover:opacity-90"
-          >
-            <Download size={18} /> Download Resume (PDF)
+    <Scene id="contact" wide className="end">
+      <div className="copy">
+        <p className="eyebrow mono rv">
+          <b>08</b> Deploy
+        </p>
+        <Heading className="rv">Need a backend that thinks? Let's talk.</Heading>
+        <div className="icons rv">
+          <a className="ico pri" href={`mailto:${socials.email}`} aria-label={`Email ${socials.email}`} data-tip="Email me">
+            <Icon name="mail" />
+          </a>
+          <button className="ico" type="button" onClick={copy} aria-label={copyTip} data-tip={copyTip}>
+            <Icon name={copied ? 'check' : 'copy'} />
+          </button>
+          <a className="ico" href={`tel:${socials.phone.replace(/\s/g, '')}`} aria-label={`Call ${socials.phone}`} data-tip="Call me">
+            <Icon name="phone" />
+          </a>
+          <a className="ico" href={identity.resume} download aria-label="Download CV" data-tip="Download CV">
+            <Icon name="download" />
+          </a>
+          <a className="ico" href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" data-tip="GitHub">
+            <Icon name="github" />
+          </a>
+          <a className="ico" href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" data-tip="LinkedIn">
+            <Icon name="linkedin" />
           </a>
         </div>
+        <span className="sr" aria-live="polite">
+          {copied ? 'Email address copied' : failed ? 'Copy failed' : ''}
+        </span>
+        <div className="foot mono">
+          <span>{identity.name}</span>
+          <span>
+            {identity.location.split(',')[0]}, India · {identity.timezone}
+          </span>
+        </div>
       </div>
-    </Section>
+    </Scene>
   )
 }

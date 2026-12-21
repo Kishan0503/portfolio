@@ -1,17 +1,19 @@
 /**
  * Single source of truth for all portfolio copy. Sections stay presentational
  * and read from here. Update content in this file only.
+ * Every fact and figure here comes from public/Kishan-Panchal-CV.pdf; keep the
+ * two in step.
  */
 
 export const GITHUB_USERNAME = 'Kishan0503'
 
 export const identity = {
   name: 'Kishan Panchal',
-  title: 'Software Engineer',
+  title: 'Software Engineer · Tech Lead',
   tagline:
-    'I build intelligent AI-powered solutions and scalable backend systems that transform ideas into high-performance products.',
-  experience: '4.4 years',
-  focus: 'Backend engineering with AI/ML',
+    'I design scalable backends and AI-driven products, and lead the team that ships them.',
+  experience: '4+ years',
+  focus: 'Backend architecture + applied AI',
   location: 'Ahmedabad, Gujarat, India',
   timezone: 'IST · UTC+5:30',
   availability: 'Anytime',
@@ -26,166 +28,198 @@ export const socials = {
   linkedin: 'https://www.linkedin.com/in/kishan-panchal-15792622b',
 }
 
-export const about = {
-  bio: 'Full-time software engineer with a backend focus. Hands-on with backend frameworks including FastAPI (microservice architecture) and Django REST Framework. Experienced in team leadership and daily client communication. Has built AI-related projects using LangChain, LangGraph, RAG, and vector databases.',
-  // Architecture diagram: a backend core wired to AI/ML and Leadership nodes.
-  core: {
-    label: 'Backend Core',
-    detail: 'FastAPI microservices · Django DRF · PostgreSQL · Redis',
-  },
-  nodes: [
-    {
-      label: 'AI / ML',
-      detail: 'LangChain · LangGraph · RAG · Vector DBs · Prompt Engineering',
-    },
-    {
-      label: 'Leadership',
-      detail: 'Team leadership · Mentoring · Code reviews · Client communication',
-    },
-    {
-      label: 'Delivery',
-      detail: 'Production ownership · Tight-deadline delivery · Live client onboarding',
-    },
-  ],
-}
-
 export const skills = [
   {
     category: 'Backend',
     primary: true,
-    items: ['Python', 'FastAPI (microservices)', 'Django', 'Django REST Framework', 'Celery'],
+    items: [
+      'Python',
+      'FastAPI',
+      'Django',
+      'Django REST Framework',
+      'Microservices',
+      'Event-driven architecture',
+      'REST APIs',
+      'Celery',
+    ],
   },
   {
     category: 'AI / ML',
     primary: true,
-    items: ['LangChain', 'LangGraph', 'RAG', 'Vector Databases', 'Prompt Engineering', 'GPT-4', 'Vapi.AI'],
+    items: [
+      'LangChain',
+      'LangGraph',
+      'RAG pipelines',
+      'pgvector',
+      'Prompt engineering',
+      'GPT-4 / 4o',
+      'Gemini',
+      'Claude',
+      'Vapi.ai',
+      'OCR & Document AI',
+    ],
   },
   {
-    category: 'Databases & Infra',
-    items: ['PostgreSQL', 'Redis', 'AWS'],
+    category: 'Data & Cloud',
+    items: ['PostgreSQL', 'MySQL', 'Redis', 'AWS', 'Azure', 'Docker', 'CI/CD'],
   },
   {
-    category: 'Leadership & Practice',
-    items: ['Team leadership', 'Mentoring', 'Code reviews', 'Client communication', 'Delivery ownership'],
+    category: 'Leadership',
+    items: ['Technical leadership', 'System design', 'Mentoring', 'Client communication'],
   },
 ]
 
 export const timeline = [
   {
     period: 'Mar 2022 – Jun 2025',
-    company: 'Samcom Technobrains Pvt. Ltd.',
+    company: 'Samcom Techno Brains Pvt. Ltd.',
     title: 'Python Developer',
-    growth: 'Python Developer → Senior',
+    growth: 'Python Developer → Senior Python Developer',
     highlight:
-      'Developed leadership, client communication, and the ability to handle projects in critical situations.',
+      'Built AI voice agents, an LLM email platform and a Document AI pipeline. Cut API latency by 40% with Celery and Redis, and grew into system design, client delivery and mentoring.',
   },
   {
     period: 'Jul 2025 – Present',
-    company: 'Openxcell Technolab',
+    company: 'Openxcell',
     title: 'Software Engineer',
     growth: 'Software Engineer → Tech Lead',
     highlight:
-      'Led a 20-member team on Kairos OS; earned client trust through clear product guidance, kept the project on track, and delivered within deadline.',
+      'Promoted to Tech Lead within 3–4 months of joining. Leads 20 developers on Kairos OS, owns the architecture of 12+ microservices, and is the client’s primary technical contact.',
   },
 ]
 
 export const featuredProject = {
   name: 'Kairos OS',
-  tagline: 'A property operations platform connecting Kairos employees and vendors.',
-  description:
-    'A platform for Kairos employees and vendors to collaborate with proper workflow management for property construction and maintenance work — including every module required to run property maintenance end to end.',
-  stack: ['FastAPI', 'PostgreSQL', 'Microservices', 'Redis'],
+  tagline:
+    'An enterprise operating system for property construction and maintenance, where owners, vendors, contractors and Kairos staff work in one place.',
+  stack: ['FastAPI', 'Microservices', 'PostgreSQL', 'Redis', 'Docker', 'Azure'],
   role: 'Tech Lead',
   highlights: [
-    'Led a 20-developer team across the full build.',
-    'Architected 12+ microservices for the platform.',
-    'Delivered on a tight deadline while meeting all client requirements.',
-    'Drove client communication and product guidance throughout.',
+    'Leads a team of 20 developers and drives the architecture decisions.',
+    'Designed 12+ microservices for high availability and fault tolerance, using event-driven design, async processing and caching.',
+    'Automated task management: notifications fire on project and work-order creation, assignment, completion and approval.',
+    'Vendor work runs end to end, from admin approval and quality checks to invoices for completed line items.',
+    'Primary technical contact for the client, turning business requirements into engineering plans.',
   ],
 }
 
 export const projects = [
   {
+    name: 'AI Marketing Voice Agents',
+    description:
+      'Real-time AI voice agents for outbound marketing calls. Prompts adapt each conversation to real estate, insurance or solar, and lifted lead conversion by 25%.',
+    stack: ['Vapi.ai', 'Prompt engineering'],
+    role: 'Backend Developer',
+    tag: 'AI / Voice',
+  },
+  {
     name: 'AI Email Writer',
     description:
-      'AI-based email generator that produces email content based on user-selected writing style, persona, product details, and tone.',
-    stack: ['LangChain', 'GPT-4', 'PostgreSQL'],
+      'LLM-powered email generation with persona and tone control. Several models are orchestrated for quality, and replies stream in real time.',
+    stack: ['FastAPI', 'LangChain', 'GPT-4'],
     role: 'Backend Developer',
-    highlights: ['Persona & tone control', 'Style-driven generation', 'Generated emails persisted for reuse'],
     tag: 'AI / LLM',
   },
   {
-    name: 'XEMI',
+    name: 'Xemi',
     description:
-      'Platform for importers/exporters to track shipments and containers live, with document extraction surfacing live data, plus custom clearance for customs and duties.',
-    stack: ['Django DRF', 'Celery', 'PostgreSQL'],
+      'A SaaS platform that automates import and export: real-time shipment tracking, ICEGATE customs workflows, DSC digital signing, and AI extraction and validation of trade documents.',
+    stack: ['Django REST Framework', 'FastAPI', 'Celery', 'PostgreSQL', 'AWS'],
     role: 'Backend Developer',
-    highlights: ['Real-time shipment tracking', 'Document data extraction', 'Customs & duty clearance'],
-    tag: 'Logistics',
-  },
-  {
-    name: 'AI Marketing Agents',
-    description:
-      'AI voice-calling agents for product marketing, built on the Vapi.AI platform and implemented via prompt engineering.',
-    stack: ['Vapi.AI', 'Prompt Engineering'],
-    role: 'Backend Developer',
-    highlights: ['Automated voice outreach', 'Prompt-engineered agents', 'Product marketing at scale'],
-    tag: 'AI / Voice',
+    tag: 'Logistics / SaaS',
   },
 ]
 
-export const leadership = {
-  tagline: 'Leading from the backend — turning ideas into production-ready systems and lasting client trust.',
-  metrics: [
-    { value: 5, suffix: '–15', label: 'Team size led', detail: 'members per project' },
-    { value: 3, suffix: ' yrs', label: 'Leadership', detail: '~2–3 years in a lead capacity', approx: true },
-    { value: 3, suffix: '', label: 'Projects shipped', detail: 'to production with live clients' },
-  ],
-  owned: ['Mentoring', 'Code reviews', 'Client communication', 'Delivery'],
-  outcomes: 'Brought 3 projects to a production-ready state and onboarded live clients for them.',
-}
-
 export const chatbot = {
   intro:
-    "Hi! I'm Kishan's scripted assistant. Pick a question below and I'll answer from his profile.",
+    "Hi! I'm Kishan's scripted assistant. Pick a question below and I'll answer from his CV.",
   qa: [
     {
       q: "What's your tech stack?",
-      a: 'Backend: Python, FastAPI (microservices), Django & DRF, Celery. AI/ML: LangChain, LangGraph, RAG, vector databases, prompt engineering, GPT-4, Vapi.AI. Data & infra: PostgreSQL, Redis, AWS.',
+      a: 'Backend: Python, FastAPI, Django and Django REST Framework, Celery, in microservice and event-driven architectures. AI: LangChain, RAG pipelines with pgvector, prompt engineering, GPT-4, Gemini and Claude, Vapi.ai, OCR and Document AI. Data and cloud: PostgreSQL, MySQL, Redis, AWS, Azure, Docker.',
     },
     {
-      q: 'How many years of experience do you have?',
-      a: '4.4 years as a software engineer with a backend focus.',
+      q: 'How much experience do you have?',
+      a: 'More than four years, all in backend and AI engineering. I started as a Python Developer in March 2022, became a Senior Python Developer, then joined Openxcell in July 2025 and was promoted to Tech Lead within 3–4 months.',
     },
     {
       q: 'Have you led a team?',
-      a: 'Yes — most recently as Tech Lead on Kairos OS, leading a 20-developer team across 12+ microservices and delivering on a tight deadline. Typical per-project teams range from 5–15 members.',
+      a: 'Yes. I currently lead 20 developers as Tech Lead on Kairos OS. I own the architecture across 12+ microservices, run design reviews, mentor junior developers, and am the client’s primary technical contact.',
     },
     {
-      q: 'What kind of AI projects have you built?',
-      a: 'An AI Email Writer (LangChain + GPT-4) that generates emails by style, persona, product, and tone; and AI Marketing Agents — AI voice-calling agents built on Vapi.AI via prompt engineering.',
+      q: 'What results have you delivered?',
+      a: 'AI voice agents that improved lead conversion by 25%. Async processing with Celery and Redis that reduced API latency by 40%. And 12+ microservices designed for Kairos OS, an enterprise platform built by a 20-developer team.',
+    },
+    {
+      q: 'What AI projects have you built?',
+      a: 'Real-time AI voice agents on Vapi.ai for real estate, insurance and solar campaigns. An email writer on LangChain and GPT-4 with persona and tone control and streamed responses. And a Document AI pipeline: OCR, ML classification, field extraction, and human review that keeps improving the model.',
     },
     {
       q: 'Are you open to opportunities?',
-      a: "Yes — availability is Anytime. I'm based in Ahmedabad, India (IST, UTC+5:30).",
+      a: "Yes. I'm based in Ahmedabad, India (IST, UTC+5:30) and happy to talk any time.",
     },
     {
-      q: 'How do I contact you / get your resume?',
-      a: 'Email kishanpanchal0503@gmail.com or call +91 6356183766. You can download the resume from the hero or the Recruiter Snapshot card, and connect on LinkedIn & GitHub.',
+      q: 'How do I reach you?',
+      a: 'Email kishanpanchal0503@gmail.com or call +91 6356183766. The CV download, GitHub and LinkedIn links are in the contact section at the end of this page.',
     },
   ],
 }
 
-export const navLinks = [
-  { id: 'hero', label: 'Home' },
-  { id: 'snapshot', label: 'Snapshot' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'timeline', label: 'Timeline' },
-  { id: 'featured', label: 'Featured' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'leadership', label: 'Leadership' },
-  { id: 'github', label: 'GitHub' },
-  { id: 'assistant', label: 'Assistant' },
-  { id: 'contact', label: 'Contact' },
+/**
+ * Workspace scenes, in page order. Only the hero shows its form beside the
+ * copy at full brightness; every later scene centres a larger, dimmer form
+ * behind the copy so the text stays the focus.
+ * Each scene names the particle form the 3D
+ * stage morphs into, which side of the screen it sits on (1 right, -1 left,
+ * 0 centre), its scale and brightness, and the two colours it blends between.
+ * `spin` is how fast the form turns on its own (radians per second about the
+ * vertical axis; 0 keeps it facing the viewer) and `roll` turns disc-shaped
+ * forms about their own axis. `wave` (0..1) adds a rolling swell and
+ * `sweep: 'radial'` makes the morph ripple out from the centre.
+ * The first colour is also the UI accent while that scene is active.
+ */
+export const scenes = [
+  { id: 'core', spin: 0.22, label: 'Core', form: 'core', side: 1, scale: 1.22, op: 1, a: '#2F6BFF', b: '#CFE2FF' },
+  { id: 'profile', spin: 0.45, label: 'Model card', form: 'helix', side: 0, scale: 1.45, op: 0.5, a: '#18D6A0', b: '#E2FFF5' },
+  { id: 'tools', spin: 0, label: 'Tool registry', form: 'neural net', side: 0, scale: 1.6, op: 0.42, a: '#FFB52E', b: '#FFF3D1' },
+  { id: 'pipeline', spin: 0, label: 'Pipeline', form: 'pipeline', side: 0, scale: 1.5, op: 0.5, a: '#FF7A2F', b: '#FFE0C2' },
+  { id: 'runs', spin: 0, wave: 1, sweep: 'radial', label: 'Run history', form: 'wave field', side: 0, scale: 1.55, op: 0.5, a: '#FF4D73', b: '#FFD6DF' },
+  { id: 'kairos', spin: 0.2, label: 'Kairos OS', form: 'service cluster', side: 0, scale: 1.6, op: 0.45, a: '#3D8BFF', b: '#E1EDFF' },
+  { id: 'agents', spin: 0.16, label: 'More runs', form: 'linked rings', side: 0, scale: 1.5, op: 0.42, a: '#18D6A0', b: '#E2FFF5' },
+  { id: 'chat', spin: 0, roll: 0.16, label: 'Assistant', form: 'signal', side: 0, scale: 1.5, op: 0.42, a: '#FFB52E', b: '#FFF3D1' },
+  { id: 'contact', label: 'Contact', form: 'galaxy', side: 0, scale: 2.5, op: 0.62, a: '#6FA2FF', b: '#FFFFFF' },
+]
+
+export const hero = {
+  eyebrow: 'Tech Lead · Backend + AI',
+  query: 'who is kishan panchal?',
+  answer:
+    'Tech Lead at Openxcell with 4+ years in backend and AI. Leads 20 developers on Kairos OS and designed its 12+ microservices. Works in FastAPI, LangChain and RAG.',
+}
+
+export const stats = [
+  { value: 4, suffix: '+', label: 'years in backend and AI' },
+  { value: 20, suffix: '', label: 'developers led as Tech Lead' },
+  { value: 12, suffix: '+', label: 'microservices designed' },
+  { value: 40, suffix: '%', label: 'lower API latency delivered' },
+]
+
+/** The pinned Pipeline scene: the stack described as one request. */
+export const pipeline = [
+  {
+    title: 'Serve',
+    body: 'FastAPI microservices behind REST APIs, each owning one job. On Kairos OS that means 12+ services running in Docker on Azure.',
+  },
+  {
+    title: 'Orchestrate',
+    body: 'LangChain coordinates the model calls, with prompts engineered for each step and responses streamed back as they generate.',
+  },
+  {
+    title: 'Retrieve',
+    body: 'RAG pipelines embed documents into pgvector and search them, so the model answers from real context. OCR and field extraction turn scanned documents into data.',
+  },
+  {
+    title: 'Persist and queue',
+    body: 'PostgreSQL stores results, Redis caches hot paths, and Celery moves slow work to the background. On one platform that cut API latency by 40%.',
+  },
 ]
