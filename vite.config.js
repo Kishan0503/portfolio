@@ -78,8 +78,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
-            particles: ['@tsparticles/react', '@tsparticles/slim'],
-            gsap: ['gsap'],
+            three: ['three'],
           },
         },
       },
